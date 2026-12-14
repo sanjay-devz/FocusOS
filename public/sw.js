@@ -1,8 +1,16 @@
 const CACHE_NAME = 'focusos-shell-v1'
-const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/focus-mark.svg', '/pwa-192.svg', '/pwa-512.svg']
+const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/focus-mark.svg', '/pwa-192.svg', '/pwa-512.svg', '/pwa-192.png', '/pwa-512.png']
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)))
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME)
+    const page = await fetch('/')
+    const html = await page.clone().text()
+    const bundles = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map(match => match[1])
+    await cache.put('/', page.clone())
+    await cache.put('/index.html', page.clone())
+    await cache.addAll([...APP_SHELL.slice(2), ...bundles])
+  })())
   self.skipWaiting()
 })
 

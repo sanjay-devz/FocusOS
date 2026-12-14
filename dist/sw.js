@@ -1,1 +1,47 @@
-if(!self.define){let e,s={};const i=(i,n)=>(i=new URL(i+".js",n).href,s[i]||new Promise(s=>{if("document"in self){const e=document.createElement("script");e.src=i,e.onload=s,document.head.appendChild(e)}else e=i,importScripts(i),s()}).then(()=>{let e=s[i];if(!e)throw new Error(`Module ${i} didn’t register its module`);return e}));self.define=(n,r)=>{const o=e||("document"in self?document.currentScript.src:"")||location.href;if(s[o])return;let c={};const t=e=>i(e,o),f={module:{uri:o},exports:c,require:t};s[o]=Promise.all(n.map(e=>f[e]||t(e))).then(e=>(r(...e),c))}}define(["./workbox-ee9d8b34"],function(e){"use strict";self.skipWaiting(),e.clientsClaim(),e.precacheAndRoute([{url:"pwa-192.svg",revision:"86ac51c52c46cbcfc169f17de51af412"},{url:"index.html",revision:"ee7101fee684c81f73c8b60dd8007558"},{url:"focus-mark.svg",revision:"91f3ed40efbd4c985e0b0dfd983199ae"},{url:"assets/workbox-window.prod.es5-Bd17z0YL.js",revision:null},{url:"assets/index-CQXLmEt5.js",revision:null},{url:"assets/index-BHBB5J6O.css",revision:null},{url:"focus-mark.svg",revision:"91f3ed40efbd4c985e0b0dfd983199ae"},{url:"pwa-192.svg",revision:"86ac51c52c46cbcfc169f17de51af412"},{url:"manifest.webmanifest",revision:"bf79919c3e191615111b2b38ff67ff1f"}],{}),e.cleanupOutdatedCaches(),e.registerRoute(new e.NavigationRoute(e.createHandlerBoundToURL("/index.html"))),e.registerRoute(({request:e})=>"document"===e.destination,new e.NetworkFirst({cacheName:"pages",networkTimeoutSeconds:3,plugins:[]}),"GET")});
+const CACHE_NAME = 'focusos-shell-v1'
+const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/focus-mark.svg', '/pwa-192.svg', '/pwa-512.svg', '/pwa-192.png', '/pwa-512.png']
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME)
+    const page = await fetch('/')
+    const html = await page.clone().text()
+    const bundles = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map(match => match[1])
+    await cache.put('/', page.clone())
+    await cache.put('/index.html', page.clone())
+    await cache.addAll([...APP_SHELL.slice(2), ...bundles])
+  })())
+  self.skipWaiting()
+})
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('focusos-') && key !== CACHE_NAME).map(key => caches.delete(key)))),
+  )
+  self.clients.claim()
+})
+
+self.addEventListener('fetch', event => {
+  const request = event.request
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return
+
+  if (request.mode === 'navigate') {
+    event.respondWith(fetch(request).then(response => {
+      const copy = response.clone()
+      void caches.open(CACHE_NAME).then(cache => cache.put('/index.html', copy))
+      return response
+    }).catch(async () => (await caches.match('/index.html')) || Response.error()))
+    return
+  }
+
+  event.respondWith(caches.match(request).then(cached => {
+    const fresh = fetch(request).then(response => {
+      if (response.ok) {
+        const copy = response.clone()
+        void caches.open(CACHE_NAME).then(cache => cache.put(request, copy))
+      }
+      return response
+    })
+    return cached || fresh
+  }))
+})

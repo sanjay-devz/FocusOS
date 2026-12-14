@@ -15,7 +15,7 @@ Open the local Vite URL in a browser. Create a production build with `npm run bu
 
 Deploy the built site to an HTTPS host, open it in Chrome on Android, then choose **Install app** or **Add to Home screen** from Chrome’s menu. When Chrome exposes its install prompt, FocusOS also shows an in-app install button. Installation is browser-controlled and may not be offered until the site meets Chrome’s criteria.
 
-The service worker caches the app shell so it can open offline. The current prototype stores task changes in the current browser’s local storage; it does not yet sync between devices or provide account sign-in.
+The service worker caches the production app shell, scripts, styles, and icons so the site can launch offline after its first successful load. The current prototype stores task changes in the current browser’s local storage; it does not yet sync between devices or provide account sign-in.
 
 ## Project status
 

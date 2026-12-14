@@ -69,4 +69,4 @@ AI suggestions never directly modify tasks or calendar entries. The server valid
 
 ## PWA behavior
 
-The manifest uses standalone display mode and app icons. The service worker precaches the production app shell and uses a network-first page navigation strategy with an offline fallback. Install prompts are browser-controlled and are not guaranteed on every browser or visit. Chrome on Android requires a secure HTTPS deployment for installation; `localhost` is suitable for development.
+The manifest uses standalone display mode and app icons. During installation, the service worker caches the production HTML, JS, CSS, and icons. It uses a network-first page navigation strategy with an offline fallback. Install prompts are browser-controlled and are not guaranteed on every browser or visit. Chrome on Android requires a secure HTTPS deployment for installation; `localhost` is suitable for development.

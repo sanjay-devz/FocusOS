@@ -1,0 +1,15 @@
+{
+  "name": "FocusOS — Personal Planning",
+  "short_name": "FocusOS",
+  "description": "A calmer way to turn your roadmap into a day that works.",
+  "theme_color": "#f6f7f4",
+  "background_color": "#f6f7f4",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "start_url": "/",
+  "scope": "/",
+  "icons": [
+    { "src": "/pwa-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/pwa-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

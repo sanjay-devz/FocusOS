@@ -1,19 +1,19 @@
-# Implementation plan and acceptance criteria
+# FocusOS web implementation plan
 
-The source specification is phased so each increment remains reviewable. This plan is the baseline; completed work must be updated as implementation proceeds.
+The product is a responsive web application and installable PWA for Android Chrome. Do not create a separate native Android client.
 
 | Phase | Deliverable | Acceptance criteria |
 |---|---|---|
-| 0 Product and architecture | Architecture, screens, data model, API boundaries, milestones | Privacy boundaries, core flows, schemas, and validation responsibilities are documented |
-| 1 Android foundation | Compose app, theme, navigation, reusable UI, auth/onboarding shell | App launches; five destinations navigate; loading, empty, and error states are usable; no embedded secrets |
-| 2 Backend and accounts | Supabase auth, profiles, migrations, RLS | Two independent accounts cannot read/write each other's private rows; project permissions tested |
-| 3 Roadmap and tasks | Goal/phase/milestone/task CRUD and local cache | Hierarchy and status rules validate; offline reads and queued writes survive restart |
-| 4 Obsidian import | Markdown/ZIP parser, editable preview, dedupe, report | Nested headings, checkboxes, dates, tags, and repeat imports are handled without executing content |
-| 5 Calendar foundations | Availability, events, day/week/month views, reminders | Scheduling prevents overlap and out-of-hours placements; timezone behavior is explicit |
-| 6 AI planning | Secure Gemini Edge Function and plan review | Strict schema, quotas, server validation, user confirmation, and version history are enforced |
+| 0 Product and architecture | Web/PWA architecture, screen map, data model, API boundaries | Privacy boundaries, user journeys, schemas, and validation responsibilities are documented |
+| 1 Web foundation | Responsive React app, design system, routing/navigation, installable PWA | Desktop and mobile layouts work; app installs from Chrome over HTTPS; cached app shell launches offline |
+| 2 Backend and accounts | Supabase auth, profiles, migrations, RLS | Two accounts cannot read/write each other’s private rows; shared-project permissions are enforced |
+| 3 Roadmap and tasks | Goal/phase/milestone/task management, browser persistence, sync | CRUD and status rules validate; offline writes survive reload; conflicts are surfaced |
+| 4 Obsidian import | Markdown/ZIP parser, editable preview, dedupe, report | Nested headings, checkboxes, dates, and tags work; repeated imports do not duplicate content |
+| 5 Calendar | Availability, events, day/week/month views, reminders | Scheduling prevents conflicts and out-of-hours placement; timezone behavior is explicit |
+| 6 AI planning | Authenticated Gemini Edge Function and plan review | Strict schemas, quotas, server validation, user confirmation, and version history are enforced |
 | 7 Routines and reviews | Check-ins and daily/weekly reflections | Private persistence, offline behavior, and review summaries work |
-| 8 Analytics and collaboration | Metrics, invitations, shared projects, export/deletion | Metrics derive from stored facts; role access is enforced by RLS; export/deletion are complete |
+| 8 Analytics and collaboration | Metrics, invitations, shared projects, export/deletion | Metrics derive from stored facts; role access is enforced by RLS; export/deletion work |
 
-## Current increment
+## Current implementation
 
-Phase 0 artifacts, the Phase 1 project shell, and initial database/RLS groundwork are checked in. The Android auth and onboarding flows, Supabase client integration, Edge Functions, migration execution, and all subsequent product features remain future implementation work. No paid services or API secrets are configured.
+The web/PWA shell is implemented with Home, Calendar, Roadmap, Progress, and Profile screens. The home screen supports creating and completing tasks, with task state persisted in browser local storage. The PWA manifest, icons, service worker, responsive navigation, and install affordance are configured. A Supabase schema/RLS migration exists but has not been applied to a project. Authentication, remote data, real calendar/roadmap mutations, import, AI, and account workflows remain future work. No API keys or paid services are configured.

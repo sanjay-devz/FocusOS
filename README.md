@@ -1,18 +1,32 @@
 # FocusOS
 
-FocusOS is an Android-first personal planning app that turns a roadmap into an adaptive daily plan. The product specification is being delivered in phases; the current repository starts with Phase 0 artifacts and a minimal Phase 1 Android foundation.
+FocusOS is a responsive planning website that can be installed from Chrome on Android as a Progressive Web App. It uses one web codebase for desktop, mobile browsers, and the installed home-screen experience.
+
+## Run locally
+
+```sh
+npm install
+npm run dev
+```
+
+Open the local Vite URL in a browser. Create a production build with `npm run build`; preview it with `npm run preview`.
+
+## Install on Android
+
+Deploy the built site to an HTTPS host, open it in Chrome on Android, then choose **Install app** or **Add to Home screen** from Chrome’s menu. When Chrome exposes its install prompt, FocusOS also shows an in-app install button. Installation is browser-controlled and may not be offered until the site meets Chrome’s criteria.
+
+The service worker caches the app shell so it can open offline. The current prototype stores task changes in the current browser’s local storage; it does not yet sync between devices or provide account sign-in.
 
 ## Project status
 
-- Phase 0: architecture, data model, API boundaries, milestones, and acceptance criteria documented in [`docs/architecture.md`](docs/architecture.md) and [`docs/implementation-plan.md`](docs/implementation-plan.md).
-- Phase 1: native Android project scaffold, Compose dashboard, and five-destination navigation shell.
-- Backend groundwork: initial Supabase schema migration with per-user RLS and project role policies.
-- Supabase client authentication, sync, roadmap CRUD, import, and AI planning are not yet implemented.
+- Responsive web/PWA foundation: implemented.
+- Home, Calendar, Roadmap, Progress, and Profile views: implemented as the first UI increment.
+- Local task creation and completion: implemented.
+- Supabase database/RLS migration: drafted in [`supabase/migrations/001_initial_schema.sql`](supabase/migrations/001_initial_schema.sql); not yet applied to a project.
+- Accounts, cloud sync, Obsidian import, full CRUD, and AI planning: not yet implemented.
 
-## Build
+Architecture and delivery phases are in [`docs/architecture.md`](docs/architecture.md) and [`docs/implementation-plan.md`](docs/implementation-plan.md).
 
-Open this directory in Android Studio and sync the Gradle project. The project requires a compatible JDK and Android SDK. The current execution environment does not include Java, so a local Gradle build could not be run here.
+## Privacy and cost
 
-## Security and cost
-
-No API secrets belong in the Android app. Gemini calls must go through an authenticated server-side function. Supabase row-level security is required for every private table. Paid billing must remain disabled unless explicitly approved.
+No external API keys are embedded in the client. Gemini calls must go through an authenticated server-side function. Never expose the Supabase service-role key in browser code. No paid service is configured.

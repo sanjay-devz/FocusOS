@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Bell, CalendarDays, Check, CheckCheck,
-  ChevronDown, Circle, Clock3, Command, Compass, Download, Ellipsis, Flame, Focus,
+  ChevronDown, Circle, Clock3, Command, Compass, Download, Ellipsis, Flame,
   Goal, House, Menu, MoreHorizontal, Plus, Search, Settings2, Sparkles,
   Target, TrendingUp, X,
 } from 'lucide-react'
@@ -84,17 +84,19 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <div className="sky-backdrop" aria-hidden="true"><div className="sky-cloud cloud-a" /><div className="sky-cloud cloud-b" /><div className="sky-cloud cloud-c" /><span className="sky-star star-a">✦</span><span className="sky-star star-b">✦</span></div>
       <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
-        <div className="brand"><div className="brand-mark"><Focus size={19} strokeWidth={2.6} /></div><span>focus<span className="brand-light">OS</span></span></div>
-        <div className="workspace-select"><div className="avatar avatar-main">S</div><div><strong>Personal space</strong><span>Free plan</span></div><ChevronDown size={15} /></div>
+        <div className="brand"><div className="brand-mark"><span className="material-symbols-outlined">rocket_launch</span></div><span className="brand-words">FOCUS OS<small>PLAYFUL DECK</small></span></div>
+        <div className="workspace-select"><div className="avatar avatar-main">S</div><div><strong>Personal space</strong><span>Private workspace</span></div><ChevronDown size={15} /></div>
         <div className="side-label">WORKSPACE</div>
         <nav className="side-nav" aria-label="Main navigation">
           {pages.map(({ name, icon: Icon }) => <button key={name} className={`nav-item ${page === name ? 'active' : ''}`} onClick={() => { setPage(name); setMenuOpen(false) }}><Icon size={18} strokeWidth={1.8} /><span>{name}</span>{name === 'Home' && <span className="nav-dot" />}</button>)}
         </nav>
+        <div className="power-tools"><span className="side-label">POWER TOOLS</span><button onClick={() => setPage('Roadmap')}><span className="material-symbols-outlined">upload_file</span>Obsidian import</button><button onClick={() => setPage('Home')}><span className="material-symbols-outlined">forum</span>AI assistant</button></div>
         <div className="sidebar-bottom">
           <div className="streak-card"><div className="streak-top"><span className="streak-icon"><Flame size={16} /></span><span>YOUR RHYTHM</span><Ellipsis size={17} /></div><div className="streak-number">3 <small>days in a row</small></div><div className="week-dots"><i className="filled">M</i><i className="filled">T</i><i className="filled">W</i><i>T</i><i>F</i><i>S</i><i>S</i></div></div>
           <button className="nav-item help-link" onClick={() => setPage('Profile')}><Settings2 size={18} /><span>Settings</span></button>
-          <div className="user-row"><div className="avatar avatar-user">S</div><div className="user-copy"><strong>Sam</strong><span>My account</span></div><MoreHorizontal size={18} /></div>
+          <div className="user-row"><div className="avatar avatar-user">S</div><div className="user-copy"><strong>Sam</strong><span><span className="material-symbols-outlined lock-icon">lock</span> Private OS</span></div><MoreHorizontal size={18} /></div>
         </div>
       </aside>
       {menuOpen && <button className="mobile-scrim" onClick={() => setMenuOpen(false)} aria-label="Close menu" />}
@@ -102,8 +104,10 @@ export default function App() {
       <main className="main-column">
         <header className="topbar">
           <button className="icon-button menu-button" onClick={() => setMenuOpen(true)} aria-label="Open menu"><Menu size={20} /></button>
-          <div className="breadcrumbs"><span>Personal space</span><span className="crumb-slash">/</span><strong>{page}</strong></div>
+          <div className="topbar-greeting"><strong>{greeting}, Sam!</strong><span>{new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'short', day: 'numeric' }).format(new Date())} · {page === 'Home' ? 'Your daily command center' : page}</span></div>
           <div className="top-actions">
+            <span className="xp-pill">+120 XP TODAY</span>
+            <div className="plan-mode"><button className="selected">Approval</button><button>Auto</button></div>
             <button className={`icon-button ${searchOpen ? 'icon-selected' : ''}`} aria-label="Search" onClick={() => setSearchOpen(!searchOpen)}><Search size={18} /></button>
             <button className="icon-button notification-button" aria-label="Notifications"><Bell size={18} /><i /></button>
             <div className="top-avatar">S</div>
@@ -137,9 +141,8 @@ function HomePage({ greeting, tasks, completed, toggleTask, onAdd, onNavigate }:
     <div className="welcome-row"><div><div className="eyebrow date-eyebrow">{date.toUpperCase()} <span className="date-separator">·</span> YOUR SPACE</div><h1>{greeting}, Sam<span className="hello-period">.</span></h1><p className="page-subtitle">Let’s make a little progress on what matters.</p></div><button className="button-primary add-task-top" onClick={onAdd}><Plus size={17} /> Add a task</button></div>
 
     <section className="hero-card">
-      <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
-      <div className="hero-copy"><div className="eyebrow hero-eyebrow"><Sparkles size={14} /> YOUR DAY, WITH INTENTION</div><h2>{planReady ? 'Your day is taking shape.' : 'Make room for\nwhat matters.'}</h2><p>{planReady ? 'A light plan is ready. Adjust it as your day unfolds.' : 'A good plan starts with what you care about—and the time you actually have.'}</p><button className="hero-button" onClick={() => setPlanReady(true)}>{planReady ? 'View your plan' : 'Plan my day'} <ArrowRight size={16} /></button></div>
-      <div className="hero-visual" aria-hidden="true"><div className="sun-disc" /><div className="sun-line line-a" /><div className="sun-line line-b" /><div className="sun-line line-c" /><div className="sun-caption">A DAY THAT<br />FEELS LIKE YOURS</div></div>
+      <div className="hero-scene"><div className="scene-cloud scene-cloud-a" /><div className="scene-cloud scene-cloud-b" /><div className="scene-sun" /><div className="scene-hill hill-back" /><div className="scene-hill hill-front" /><span className="scene-rocket">🚀</span><span className="hero-pill next-quest">NEXT QUEST</span><span className="hero-pill hero-time">09:00 – 09:45</span><span className="mascot-badge">🦊 Fox Buddy: Ready!</span><span className="scene-caption">SMALL STEPS<br />BIG ADVENTURES</span></div>
+      <div className="hero-copy"><div className="hero-title-row"><div><div className="eyebrow hero-eyebrow"><Sparkles size={14} /> YOUR DAY, WITH INTENTION</div><h2>{planReady ? 'Your day is taking shape.' : 'Make room for what matters.'}</h2><p>{planReady ? 'A light plan is ready. Adjust it as your day unfolds.' : 'Pick one small quest. Your roadmap can wait while you find your focus.'}</p></div><div className="focus-timer"><span>FOCUS TIMER</span><strong>45:00</strong></div></div><div className="hero-actions"><button className="hero-button" onClick={() => setPlanReady(true)}><span className="material-symbols-outlined">play_arrow</span>{planReady ? 'Start your plan!' : 'Start 45m focus!'}</button><button className="mark-done-button" onClick={() => tasks[0] && toggleTask(tasks[0].id)}><CheckCheck size={16} /> Mark done</button><span className="tap-hint">Tap a block below to focus</span></div></div>
     </section>
 
     <div className="section-heading task-section-heading"><div><div className="section-title-line"><h2>Today’s focus</h2><span className="today-count">{completed} of {tasks.length}</span></div><p>A few things, with space to breathe.</p></div><button className="text-button" onClick={() => onNavigate('Calendar')}>Open calendar <ArrowRight size={15} /></button></div>

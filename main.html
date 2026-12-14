@@ -1,0 +1,724 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Command Center (Cartoon Glass) — FOCUS OS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'ink-outline': '#1E1B4B',
+            'ink-body': '#1E293B',
+            'ink-muted': '#475569',
+            'cartoon-cobalt': '#2563EB',
+            'cartoon-emerald': '#047857',
+            'cartoon-coral': '#C2410C',
+            'cartoon-berry': '#BE185D',
+            'cartoon-sun': '#FDE047',
+            'cartoon-mint': '#D1FAE5',
+            'cartoon-sky': '#E0F2FE',
+            'cartoon-lavender': '#EDE9FE',
+            'cartoon-peach': '#FFEDD5',
+          },
+          fontFamily: {
+            'headline': ['"Fredoka"', 'sans-serif'],
+            'body': ['"Nunito"', 'sans-serif'],
+            'mono': ['"Space Mono"', 'monospace'],
+          },
+          boxShadow: {
+            'cartoon': '0 6px 0 0 #1E1B4B',
+            'cartoon-sm': '0 4px 0 0 #1E1B4B',
+            'cartoon-lg': '0 8px 0 0 #1E1B4B',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Nunito:wght@600;700;800&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateX(0px) translateY(0px); }
+      50% { transform: translateX(22px) translateY(-8px); }
+    }
+    @keyframes mascotBounce {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+    @keyframes rocketFloat {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+    @keyframes starTwinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+      50% { transform: scale(1.18) rotate(12deg); opacity: 1; }
+    }
+    .animate-cloud { animation: cloudDrift 10s ease-in-out infinite; }
+    .animate-cloud-slow { animation: cloudDrift 14s ease-in-out 2s infinite reverse; }
+    .animate-mascot { animation: mascotBounce 3s ease-in-out infinite; }
+    .animate-rocket { animation: rocketFloat 3.6s ease-in-out infinite; }
+    .animate-star { animation: starTwinkle 2.8s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-sky-100 via-indigo-50 to-amber-50 text-ink-outline font-body antialiased relative overflow-x-hidden">
+
+  <!-- Animated Cartoon Sky & Floating Clouds/Stars Backdrop -->
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="animate-cloud absolute top-8 left-1/4 w-64 h-24 rounded-full bg-white/70 blur-xl"></div>
+    <div class="animate-cloud-slow absolute top-1/3 right-12 w-80 h-32 rounded-full bg-sky-200/60 blur-2xl"></div>
+    <div class="animate-cloud absolute bottom-12 left-1/3 w-72 h-28 rounded-full bg-amber-200/50 blur-2xl"></div>
+    <!-- Decorative Cartoon Sparkles -->
+    <svg class="animate-star absolute top-14 right-1/4 w-8 h-8 text-amber-400" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"></path>
+    </svg>
+    <svg class="animate-star absolute bottom-20 right-1/3 w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"></path>
+    </svg>
+  </div>
+
+  <div class="relative z-10 min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Chunky Cartoon-Glass Left Navigation Rail -->
+    <aside class="w-[236px] shrink-0 min-h-[1024px] bg-white/80 backdrop-blur-xl border-r-[3px] border-ink-outline flex flex-col justify-between p-5" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <!-- Cartoon Brand Badge -->
+        <div class="flex items-center gap-3 px-1">
+          <div class="w-11 h-11 rounded-2xl bg-cartoon-sun text-ink-outline border-[3px] border-ink-outline shadow-cartoon-sm flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">rocket_launch</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline font-bold text-[21px] leading-none text-ink-outline">FOCUS OS</span>
+            <span class="font-mono text-[11px] font-bold text-cartoon-cobalt mt-0.5">PLAYFUL DECK</span>
+          </div>
+        </div>
+
+        <!-- Primary 5 Destinations -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-2.5">
+          <a href="#home" aria-current="page" class="flex items-center gap-3 px-4 py-2.5 rounded-full bg-cartoon-cobalt text-white font-bold text-[15px] border-[3px] border-ink-outline shadow-cartoon-sm transition-transform hover:-translate-y-0.5">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+            <span>Home</span>
+          </a>
+          <a href="#calendar" class="flex items-center gap-3 px-4 py-2.5 rounded-full bg-white/90 text-ink-outline hover:bg-cartoon-sky font-bold text-[15px] border-2 border-ink-outline/20 hover:border-ink-outline transition-all">
+            <span class="material-symbols-outlined text-[20px] text-cartoon-berry" aria-hidden="true">calendar_month</span>
+            <span>Calendar</span>
+          </a>
+          <a href="#roadmap" class="flex items-center gap-3 px-4 py-2.5 rounded-full bg-white/90 text-ink-outline hover:bg-cartoon-mint font-bold text-[15px] border-2 border-ink-outline/20 hover:border-ink-outline transition-all">
+            <span class="material-symbols-outlined text-[20px] text-cartoon-emerald" aria-hidden="true">account_tree</span>
+            <span>Roadmap</span>
+          </a>
+          <a href="#progress" class="flex items-center gap-3 px-4 py-2.5 rounded-full bg-white/90 text-ink-outline hover:bg-cartoon-peach font-bold text-[15px] border-2 border-ink-outline/20 hover:border-ink-outline transition-all">
+            <span class="material-symbols-outlined text-[20px] text-cartoon-coral" aria-hidden="true">monitoring</span>
+            <span>Progress</span>
+          </a>
+          <a href="#profile" class="flex items-center gap-3 px-4 py-2.5 rounded-full bg-white/90 text-ink-outline hover:bg-cartoon-lavender font-bold text-[15px] border-2 border-ink-outline/20 hover:border-ink-outline transition-all">
+            <span class="material-symbols-outlined text-[20px] text-cartoon-cobalt" aria-hidden="true">person</span>
+            <span>Profile</span>
+          </a>
+        </nav>
+
+        <!-- Power Tools -->
+        <div class="flex flex-col gap-2 pt-4 border-t-2 border-ink-outline/15">
+          <span class="px-2 font-mono text-[11px] font-bold text-ink-muted uppercase tracking-wider">Power Tools</span>
+          <a href="#obsidian-import" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-cartoon-peach text-ink-outline font-bold text-[13px] border-2 border-ink-outline hover:-translate-y-0.5 transition-transform">
+            <span class="material-symbols-outlined text-[18px] text-cartoon-coral" aria-hidden="true">upload_file</span>
+            <span>Obsidian import</span>
+          </a>
+          <a href="#ai-assistant" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-cartoon-mint text-ink-outline font-bold text-[13px] border-2 border-ink-outline hover:-translate-y-0.5 transition-transform">
+            <span class="material-symbols-outlined text-[18px] text-cartoon-emerald" aria-hidden="true">forum</span>
+            <span>AI assistant</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Account Card -->
+      <div class="pt-4 border-t-2 border-ink-outline/15">
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-white border-[3px] border-ink-outline shadow-cartoon-sm">
+          <div class="w-9 h-9 rounded-full bg-cartoon-berry text-white border-2 border-ink-outline flex items-center justify-center font-headline font-bold text-[13px] shrink-0">
+            AM
+          </div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-bold text-[14px] text-ink-outline truncate">Aarav Mehta</span>
+            <span class="font-mono text-[11px] text-cartoon-emerald font-bold flex items-center gap-1">
+              <span class="material-symbols-outlined text-[12px]" aria-hidden="true">lock</span>
+              <span>Private OS</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Cartoon Glass Cockpit -->
+    <main class="flex-1 min-w-0 p-7 max-w-[1220px] mx-auto flex flex-col gap-6">
+
+      <!-- Top Header Bar -->
+      <header class="flex flex-wrap items-center justify-between gap-4 bg-white/85 backdrop-blur-xl border-[3px] border-ink-outline rounded-3xl px-6 py-4 shadow-cartoon">
+        <div class="flex flex-col gap-0.5">
+          <div class="flex items-center gap-3">
+            <h1 class="font-headline font-bold text-[28px] leading-tight text-ink-outline">
+              Good afternoon, Aarav!
+            </h1>
+            <span class="px-3.5 py-1 rounded-full bg-cartoon-sun text-ink-outline font-mono text-[12px] font-bold border-2 border-ink-outline">
+              +120 XP TODAY
+            </span>
+          </div>
+          <p class="text-[14px] font-bold text-ink-muted">
+            Sunday, Dec 13 • Phase 2: Growth &amp; Billing • 14:30 IST
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Mode Pill -->
+          <div role="group" aria-label="AI planning mode" class="inline-flex items-center p-1 rounded-full bg-cartoon-sky border-[3px] border-ink-outline">
+            <button id="mode-approval-btn" type="button" onclick="setPlanMode(&#39;approval&#39;)" class="px-4 py-1.5 rounded-full bg-white text-ink-outline font-extrabold text-[13px] border-2 border-ink-outline transition-all">
+              Approval
+            </button>
+            <button id="mode-auto-btn" type="button" onclick="setPlanMode(&#39;auto&#39;)" class="px-4 py-1.5 rounded-full text-ink-outline font-bold text-[13px] hover:bg-white/60 transition-all">
+              Auto
+            </button>
+          </div>
+
+          <!-- Candy-Cartoon CTA -->
+          <button id="refresh-plan-btn" onclick="toggleAiProposal()" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-cartoon-coral text-white font-extrabold text-[14px] border-[3px] border-ink-outline shadow-cartoon-sm hover:-translate-y-0.5 active:translate-y-1 active:shadow-none transition-all">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">auto_awesome</span>
+            <span>Refresh AI plan</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Collapsible AI Proposal Banner -->
+      <section id="ai-proposal-banner" hidden class="bg-cartoon-sun/95 backdrop-blur-xl border-[3px] border-ink-outline rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4 shadow-cartoon">
+        <div class="flex items-center gap-4 max-w-2xl">
+          <div class="w-12 h-12 rounded-2xl bg-cartoon-coral text-white border-[3px] border-ink-outline flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">bolt</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-headline font-bold text-[18px] text-ink-outline">
+              AI Buddy suggests rebalancing 2 tasks!
+            </h2>
+            <p class="text-[13px] font-bold text-ink-body">
+              Moving &#34;OAuth token refresh test&#34; (30m) to tomorrow 09:30 keeps a 15m breather before your evening review.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="dismissAiProposal(false)" class="px-4 py-2 rounded-full bg-white border-[3px] border-ink-outline text-ink-outline font-extrabold text-[13px] shadow-cartoon-sm active:translate-y-0.5 active:shadow-none">
+            Keep current
+          </button>
+          <button type="button" onclick="dismissAiProposal(true)" class="px-5 py-2 rounded-full bg-cartoon-emerald text-white border-[3px] border-ink-outline font-extrabold text-[13px] shadow-cartoon-sm active:translate-y-0.5 active:shadow-none">
+            Approve &amp; save!
+          </button>
+        </div>
+      </section>
+
+      <!-- Asymmetric 12-Column Cartoon Grid -->
+      <div class="grid grid-cols-12 gap-6 items-start">
+
+        <!-- Left 7 Columns: Illustrated Cartoon Focus Hero + Bouncy AI Timeline -->
+        <div class="col-span-12 lg:col-span-7 flex flex-col gap-6">
+
+          <!-- Illustrated Cartoon Focus Hero Card -->
+          <article class="bg-white/85 backdrop-blur-xl border-[3px] border-ink-outline rounded-3xl overflow-hidden shadow-cartoon hover:-translate-y-0.5 transition-transform duration-200">
+            <!-- Wide Cartoon Scene Banner -->
+            <div class="relative h-44 w-full overflow-hidden border-b-[3px] border-ink-outline bg-cartoon-sky">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6zcsdCWFOYVGHOrtSy8swbtTTPMCvpL0q9eqUGw2DK-Ak0nNXjz9dOpBqTXHw4-ZRpkxEa95UXYxpn2eT96_N2L6MkB_jdLYxx0Kz-feZA7-JTr_MNg8othGK6z1dqmPhmKWC7QwsVIkBwlRvoE3btbsWB5rRmtK06Sp_L0PCpe0PYEAdvR1sFAghoH23Y-ysHcy_YCi9fQCSxcb2iV3s-rCmC6JnaiIRE6TXDbtLR807k1VXXCP71AUo" alt="Cartoon fox mascot working at a futuristic floating command desk" class="w-full h-full object-cover">
+              <!-- Floating Cartoon Status Pill -->
+              <div class="absolute top-3 left-4 flex items-center gap-2">
+                <span class="px-3.5 py-1 rounded-full bg-cartoon-berry text-white font-mono text-[11px] font-bold border-2 border-ink-outline shadow-sm">
+                  NEXT QUEST
+                </span>
+                <span id="hero-time" class="px-3.5 py-1 rounded-full bg-white/95 text-ink-outline font-mono text-[12px] font-bold border-2 border-ink-outline tabular-nums">
+                  14:30 – 15:15
+                </span>
+              </div>
+              <span id="mascot-badge" class="animate-mascot absolute bottom-3 right-4 px-3.5 py-1 rounded-full bg-cartoon-sun text-ink-outline font-headline font-bold text-[13px] border-2 border-ink-outline shadow-cartoon-sm">
+                Fox Buddy: Ready!
+              </span>
+            </div>
+
+            <div class="p-6 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <div class="flex-1 min-w-[240px] flex flex-col gap-1">
+                  <div class="flex items-center gap-2">
+                    <h2 id="hero-title" class="font-headline font-bold text-[24px] leading-tight text-ink-outline">
+                      Stripe Webhook Audit
+                    </h2>
+                    <span id="hero-tag" class="px-3 py-0.5 rounded-full bg-cartoon-mint text-ink-outline font-bold text-[12px] border-2 border-ink-outline">
+                      #billing-sprint
+                    </span>
+                  </div>
+                  <p id="hero-desc" class="text-[14px] font-semibold text-ink-body leading-snug">
+                    Milestone: Ship Public Beta v1.0 • Verify idempotency keys &amp; HMAC signature checks before checkout.
+                  </p>
+                </div>
+
+                <!-- Chunky Cartoon Digital Timer -->
+                <div class="flex flex-col items-center shrink-0 px-4 py-2 rounded-2xl bg-cartoon-lavender border-[3px] border-ink-outline shadow-cartoon-sm">
+                  <span class="font-mono text-[10px] font-bold text-ink-outline uppercase">Focus Timer</span>
+                  <span id="focus-timer-display" class="font-mono font-bold text-[26px] leading-tight text-ink-outline tabular-nums">45:00</span>
+                </div>
+              </div>
+
+              <footer class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-ink-outline/15">
+                <div class="flex flex-wrap items-center gap-3">
+                  <button id="focus-toggle-btn" onclick="toggleFocusTimer()" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-cartoon-emerald text-white font-extrabold text-[14px] border-[3px] border-ink-outline shadow-cartoon-sm hover:-translate-y-0.5 active:translate-y-1 active:shadow-none transition-all">
+                    <span id="focus-toggle-icon" class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                    <span id="focus-toggle-label">Start 45m focus!</span>
+                  </button>
+
+                  <button onclick="completeSelectedHeroTask()" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-white text-ink-outline border-[3px] border-ink-outline shadow-cartoon-sm font-extrabold text-[14px] hover:bg-cartoon-mint active:translate-y-1 active:shadow-none transition-all">
+                    <span class="material-symbols-outlined text-[18px] text-cartoon-emerald" aria-hidden="true">check_circle</span>
+                    <span>Mark done</span>
+                  </button>
+                </div>
+
+                <span class="font-mono text-[12px] font-bold text-ink-muted">
+                  Tap any block below
+                </span>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Today's AI Plan (Cartoon Glass List) -->
+          <section class="bg-white/85 backdrop-blur-xl border-[3px] border-ink-outline rounded-3xl p-6 flex flex-col gap-4 shadow-cartoon">
+            <header class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-col">
+                <h2 class="font-headline font-bold text-[21px] text-ink-outline">Today&#39;s AI Plan</h2>
+                <p id="timeline-summary" class="font-mono text-[12px] font-bold text-cartoon-cobalt tabular-nums">
+                  3 of 6 blocks complete • 4h 30m scheduled
+                </p>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="filterTimeline(&#39;all&#39;)" data-filter="all" class="filter-chip px-3.5 py-1.5 rounded-full bg-cartoon-cobalt text-white font-extrabold text-[12px] border-2 border-ink-outline transition-all">
+                  All
+                </button>
+                <button type="button" onclick="filterTimeline(&#39;deep&#39;)" data-filter="deep" class="filter-chip px-3.5 py-1.5 rounded-full bg-white text-ink-outline font-extrabold text-[12px] border-2 border-ink-outline hover:bg-cartoon-sky transition-all">
+                  Deep work
+                </button>
+                <button type="button" onclick="filterTimeline(&#39;routine&#39;)" data-filter="routine" class="filter-chip px-3.5 py-1.5 rounded-full bg-white text-ink-outline font-extrabold text-[12px] border-2 border-ink-outline hover:bg-cartoon-peach transition-all">
+                  Routines
+                </button>
+              </div>
+            </header>
+
+            <!-- Task Timeline List -->
+            <ul id="timeline-list" class="flex flex-col gap-3">
+              <li data-category="routine" data-task-id="t1" onclick="selectTask(&#39;t1&#39;, &#39;09:00 – 09:20&#39;, &#39;Morning planning &amp; vault sync&#39;, &#39;Routine • Review Obsidian roadmap deltas and confirm today\&#39;s 4h 30m availability.&#39;, &#39;#morning-routine&#39;, 20)" class="task-row flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50/90 border-2 border-ink-outline/30 cursor-pointer hover:border-ink-outline transition-all">
+                <div class="flex items-center gap-3 min-w-0">
+                  <input type="checkbox" checked onclick="event.stopPropagation(); toggleTaskCompletion(this)" aria-label="Complete Morning planning &amp; vault sync" class="task-check w-5 h-5 rounded-md border-2 border-ink-outline text-cartoon-emerald focus:ring-cartoon-emerald cursor-pointer shrink-0">
+                  <div class="flex flex-col min-w-0">
+                    <span class="task-title font-bold text-[14px] text-ink-muted line-through truncate">Morning planning &amp; vault sync</span>
+                    <span class="font-mono text-[11px] font-bold text-ink-muted tabular-nums">09:00 – 09:20 • 20m</span>
+                  </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-white border-2 border-ink-outline/30 text-ink-muted font-bold text-[11px] shrink-0">Routine</span>
+              </li>
+
+              <li data-category="deep" data-task-id="t2" onclick="selectTask(&#39;t2&#39;, &#39;09:30 – 11:00&#39;, &#39;Idempotency key migration&#39;, &#39;Phase 2: Growth &amp; Billing • Add unique constraint and retry index on payment_events.&#39;, &#39;#billing-sprint&#39;, 90)" class="task-row flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50/90 border-2 border-ink-outline/30 cursor-pointer hover:border-ink-outline transition-all">
+                <div class="flex items-center gap-3 min-w-0">
+                  <input type="checkbox" checked onclick="event.stopPropagation(); toggleTaskCompletion(this)" aria-label="Complete Idempotency key migration" class="task-check w-5 h-5 rounded-md border-2 border-ink-outline text-cartoon-emerald focus:ring-cartoon-emerald cursor-pointer shrink-0">
+                  <div class="flex flex-col min-w-0">
+                    <span class="task-title font-bold text-[14px] text-ink-muted line-through truncate">Idempotency key migration</span>
+                    <span class="font-mono text-[11px] font-bold text-ink-muted tabular-nums">09:30 – 11:00 • 90m</span>
+                  </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-cartoon-mint border-2 border-ink-outline text-ink-outline font-bold text-[11px] shrink-0">Deep work</span>
+              </li>
+
+              <li data-category="deep" data-task-id="t3" onclick="selectTask(&#39;t3&#39;, &#39;11:15 – 12:15&#39;, &#39;Auth RLS isolation tests&#39;, &#39;Verify two independent user accounts cannot read or mutate each other\&#39;s private tasks.&#39;, &#39;#security-qa&#39;, 60)" class="task-row flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50/90 border-2 border-ink-outline/30 cursor-pointer hover:border-ink-outline transition-all">
+                <div class="flex items-center gap-3 min-w-0">
+                  <input type="checkbox" checked onclick="event.stopPropagation(); toggleTaskCompletion(this)" aria-label="Complete Auth RLS isolation tests" class="task-check w-5 h-5 rounded-md border-2 border-ink-outline text-cartoon-emerald focus:ring-cartoon-emerald cursor-pointer shrink-0">
+                  <div class="flex flex-col min-w-0">
+                    <span class="task-title font-bold text-[14px] text-ink-muted line-through truncate">Auth RLS isolation tests</span>
+                    <span class="font-mono text-[11px] font-bold text-ink-muted tabular-nums">11:15 – 12:15 • 60m</span>
+                  </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-cartoon-mint border-2 border-ink-outline text-ink-outline font-bold text-[11px] shrink-0">Deep work</span>
+              </li>
+
+              <li data-category="deep" data-task-id="t4" onclick="selectTask(&#39;t4&#39;, &#39;14:30 – 15:15&#39;, &#39;Stripe Webhook Audit&#39;, &#39;Milestone: Ship Public Beta v1.0 • Verify idempotency keys &amp; HMAC signature checks before checkout.&#39;, &#39;#billing-sprint&#39;, 45)" class="task-row flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-cartoon-sky border-[3px] border-ink-outline shadow-cartoon-sm cursor-pointer transition-all">
+                <div class="flex items-center gap-3 min-w-0">
+                  <input type="checkbox" onclick="event.stopPropagation(); toggleTaskCompletion(this)" aria-label="Complete Stripe Webhook Audit" class="task-check w-5 h-5 rounded-md border-2 border-ink-outline text-cartoon-cobalt focus:ring-cartoon-cobalt cursor-pointer shrink-0">
+                  <div class="flex flex-col min-w-0">
+                    <span class="task-title font-extrabold text-[15px] text-ink-outline truncate">Stripe Webhook Audit</span>
+                    <span class="font-mono text-[11px] font-bold text-cartoon-cobalt tabular-nums">14:30 – 15:15 • 45m</span>
+                  </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-cartoon-berry text-white border-2 border-ink-outline font-bold text-[11px] shrink-0">Active</span>
+              </li>
+
+              <li data-category="deep" data-task-id="t5" onclick="selectTask(&#39;t5&#39;, &#39;15:30 – 16:15&#39;, &#39;Edge Function rate-limit tests&#39;, &#39;Validate per-JWT rate limit responses on generate-daily-plan endpoint.&#39;, &#39;#api-hardening&#39;, 45)" class="task-row flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border-2 border-ink-outline cursor-pointer hover:bg-cartoon-sky/50 transition-all">
+                <div class="flex items-center gap-3 min-w-0">
+                  <input type="checkbox" onclick="event.stopPropagation(); toggleTaskCompletion(this)" aria-label="Complete Edge Function rate-limit tests" class="task-check w-5 h-5 rounded-md border-2 border-ink-outline text-cartoon-cobalt focus:ring-cartoon-cobalt cursor-pointer shrink-0">
+                  <div class="flex flex-col min-w-0">
+                    <span class="task-title font-bold text-[14px] text-ink-outline truncate">Edge Function rate-limit tests</span>
+                    <span class="font-mono text-[11px] font-bold text-ink-muted tabular-nums">15:30 – 16:15 • 45m</span>
+                  </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-cartoon-lavender border-2 border-ink-outline text-ink-outline font-bold text-[11px] shrink-0">Scheduled</span>
+              </li>
+
+              <li data-category="routine" data-task-id="t6" onclick="selectTask(&#39;t6&#39;, &#39;17:15 – 17:30&#39;, &#39;Evening review &amp; handoff&#39;, &#39;Log what went well, flag blockers, and let AI prepare tomorrow\&#39;s draft.&#39;, &#39;#evening-review&#39;, 15)" class="task-row flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border-2 border-ink-outline cursor-pointer hover:bg-cartoon-peach/50 transition-all">
+                <div class="flex items-center gap-3 min-w-0">
+                  <input type="checkbox" onclick="event.stopPropagation(); toggleTaskCompletion(this)" aria-label="Complete Evening review &amp; handoff" class="task-check w-5 h-5 rounded-md border-2 border-ink-outline text-cartoon-coral focus:ring-cartoon-coral cursor-pointer shrink-0">
+                  <div class="flex flex-col min-w-0">
+                    <span class="task-title font-bold text-[14px] text-ink-outline truncate">Evening review &amp; handoff</span>
+                    <span class="font-mono text-[11px] font-bold text-ink-muted tabular-nums">17:15 – 17:30 • 15m</span>
+                  </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-cartoon-peach border-2 border-ink-outline text-ink-outline font-bold text-[11px] shrink-0">Routine</span>
+              </li>
+            </ul>
+
+            <!-- Quick Capture -->
+            <form onsubmit="addQuickTask(event)" class="flex flex-wrap items-center gap-2.5 pt-3 border-t-2 border-ink-outline/15">
+              <label class="flex-1 min-w-[220px]">
+                <span class="sr-only">Quick capture task</span>
+                <input id="quick-capture-input" type="text" placeholder="Quick capture to Inbox (e.g., Audit Gemini quota logs 20m)" class="w-full rounded-full border-[3px] border-ink-outline bg-white px-4 py-2 font-bold text-[13px] text-ink-outline placeholder:text-slate-500 focus:border-cartoon-cobalt focus:ring-0">
+              </label>
+              <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-cartoon-cobalt text-white font-extrabold text-[13px] border-[3px] border-ink-outline shadow-cartoon-sm active:translate-y-0.5 active:shadow-none transition-all">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span>Add to Inbox</span>
+              </button>
+            </form>
+          </section>
+        </div>
+
+        <!-- Right 5 Columns: Animated Cartoon Glass Widgets -->
+        <div class="col-span-12 lg:col-span-5 flex flex-col gap-6">
+
+          <!-- Streak Flame & Momentum Ring Cartoon Widget -->
+          <article class="bg-white/85 backdrop-blur-xl border-[3px] border-ink-outline rounded-3xl p-6 flex flex-col gap-4 shadow-cartoon hover:-translate-y-0.5 transition-transform duration-200">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHX81MvRyalO5YNrpdu9plwJX4lwNsOpD6-LxEVFm9eVQdNmi9WfrCg6Rp4_1i7xFy_w_hM2gh9bUMi6tVBmpmkhCn95-HlbXB1se9hN9WZRJUqd6C8Ie5CmPnUsiFtO1gJU93eDeOO9e6Y2eEsMXVM6Si5i-6q0VvZ6F5856Z1TYetAV5FEdU0uZmWTbODZ2TkLBUCSigG8gc3udhH7ccQc-Qm4B6UFIX4DOtuqc2a_pqjJrboDBJ18OnfF0" alt="Smiling cartoon flame streak mascot" class="animate-mascot w-11 h-11 rounded-2xl object-cover border-2 border-ink-outline shadow-sm shrink-0">
+                <div class="flex flex-col">
+                  <h2 class="font-headline font-bold text-[19px] text-ink-outline">Daily Momentum</h2>
+                  <span class="font-mono text-[11px] font-bold text-cartoon-coral">6-DAY STREAK!</span>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-cartoon-mint border-2 border-ink-outline text-ink-outline font-mono text-[11px] font-bold">ON PACE</span>
+            </header>
+
+            <div class="flex items-center gap-5 p-3.5 rounded-2xl bg-cartoon-sky/60 border-2 border-ink-outline">
+              <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+                <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+                  <circle cx="40" cy="40" r="32" fill="none" stroke="#FFFFFF" stroke-width="10"></circle>
+                  <circle id="progress-ring-arc" cx="40" cy="40" r="32" fill="none" stroke="#2563EB" stroke-width="10" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="100.53" class="transition-all duration-300"></circle>
+                </svg>
+                <span id="progress-percent" class="absolute font-mono font-bold text-[15px] text-ink-outline tabular-nums">50%</span>
+              </div>
+
+              <div class="flex flex-col gap-0.5">
+                <span id="progress-ratio" class="font-headline font-bold text-[24px] text-ink-outline tabular-nums">3 of 6 done</span>
+                <span class="text-[13px] font-bold text-ink-body tabular-nums">2h 50m logged of 4h 30m</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Routine Check-ins Cartoon Widget -->
+          <article class="bg-white/85 backdrop-blur-xl border-[3px] border-ink-outline rounded-3xl p-6 flex flex-col gap-4 shadow-cartoon hover:-translate-y-0.5 transition-transform duration-200">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex flex-col">
+                <h2 class="font-headline font-bold text-[19px] text-ink-outline">Routine Check-ins</h2>
+                <span class="text-[12px] font-bold text-ink-muted">Weekly consistency: 86%</span>
+              </div>
+              <a href="#routines" class="font-extrabold text-[13px] text-cartoon-cobalt hover:underline">Manage</a>
+            </header>
+
+            <ul class="flex flex-col gap-2.5">
+              <li class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-cartoon-mint/60 border-2 border-ink-outline">
+                <div class="flex flex-col">
+                  <span class="font-extrabold text-[14px] text-ink-outline">Morning planning</span>
+                  <span class="font-mono text-[11px] font-bold text-ink-body tabular-nums">6/7 days • 15m</span>
+                </div>
+                <button type="button" onclick="toggleRoutine(this)" class="px-4 py-1.5 rounded-full bg-cartoon-emerald text-white font-extrabold text-[12px] border-2 border-ink-outline shadow-sm transition-all">
+                  <span>Checked in!</span>
+                </button>
+              </li>
+
+              <li class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-cartoon-mint/60 border-2 border-ink-outline">
+                <div class="flex flex-col">
+                  <span class="font-extrabold text-[14px] text-ink-outline">Deep implementation</span>
+                  <span class="font-mono text-[11px] font-bold text-ink-body tabular-nums">5/7 days • 90m</span>
+                </div>
+                <button type="button" onclick="toggleRoutine(this)" class="px-4 py-1.5 rounded-full bg-cartoon-emerald text-white font-extrabold text-[12px] border-2 border-ink-outline shadow-sm transition-all">
+                  <span>Checked in!</span>
+                </button>
+              </li>
+
+              <li class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-white border-2 border-ink-outline">
+                <div class="flex flex-col">
+                  <span class="font-extrabold text-[14px] text-ink-outline">Evening review</span>
+                  <span class="font-mono text-[11px] font-bold text-ink-muted tabular-nums">Due 17:15 • 10m</span>
+                </div>
+                <button type="button" onclick="toggleRoutine(this)" class="px-4 py-1.5 rounded-full bg-cartoon-sun text-ink-outline font-extrabold text-[12px] border-2 border-ink-outline shadow-sm hover:-translate-y-0.5 transition-all">
+                  <span>Check in</span>
+                </button>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Active Milestones Cartoon Rocket Widget -->
+          <article class="bg-white/85 backdrop-blur-xl border-[3px] border-ink-outline rounded-3xl p-6 flex flex-col gap-4 shadow-cartoon hover:-translate-y-0.5 transition-transform duration-200">
+            <header class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2hfiDpzzN4QJvujwUo6uOYba2CcB0IPZVO08pP9PP71-8l02tal9ZCy9vrwItRfxaYpOm8Oy6dQNpWjj_WSbZ-wpAjOZ6Zh4tRaYZ4XuJ21iNyXD22DLMsuQsLsRhNRvCtjK_nBS9sWjtG5Xcs9UM__uaJJuy-_nS2wkBW0IM-Vj6sLefREz52yAQcuj4HcNbx5zz1F9b4grqFrOobGQz53wpXL4T-bDd4y7BSaix0CSkRsjBXbPBKBBgUNSX5N9l" alt="Cartoon rocket ship milestone icon" class="animate-rocket w-11 h-11 rounded-2xl object-cover border-2 border-ink-outline shadow-sm shrink-0">
+                <h2 class="font-headline font-bold text-[19px] text-ink-outline">Active Milestones</h2>
+              </div>
+              <a href="#roadmap" class="font-extrabold text-[13px] text-cartoon-cobalt hover:underline">Roadmap</a>
+            </header>
+
+            <div class="flex flex-col gap-3">
+              <a href="#milestone-beta" class="flex flex-col gap-1.5 p-3.5 rounded-2xl bg-cartoon-lavender/70 border-2 border-ink-outline hover:-translate-y-0.5 transition-transform">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-headline font-bold text-[16px] text-ink-outline">Ship Public Beta v1.0</span>
+                  <span class="font-mono text-[12px] font-bold text-cartoon-cobalt tabular-nums">74%</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-white border-2 border-ink-outline overflow-hidden">
+                  <div class="h-full bg-cartoon-cobalt" style="width: 74%;"></div>
+                </div>
+                <span class="text-[12px] font-bold text-ink-body">Due Dec 22 • 3 tasks remaining</span>
+              </a>
+
+              <a href="#milestone-shared" class="flex flex-col gap-1.5 p-3.5 rounded-2xl bg-cartoon-peach/80 border-2 border-ink-outline hover:-translate-y-0.5 transition-transform">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-headline font-bold text-[16px] text-ink-outline flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[17px] text-cartoon-coral" aria-hidden="true">group</span>
+                    <span>Billing Security Audit</span>
+                  </span>
+                  <span class="font-mono text-[12px] font-bold text-cartoon-coral tabular-nums">82%</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-white border-2 border-ink-outline overflow-hidden">
+                  <div class="h-full bg-cartoon-coral" style="width: 82%;"></div>
+                </div>
+                <span class="text-[12px] font-bold text-ink-body">Shared with Maya Lin • Due Dec 18</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Upcoming Calendar Events Cartoon Widget -->
+          <article class="bg-white/85 backdrop-blur-xl border-[3px] border-ink-outline rounded-3xl p-6 flex flex-col gap-3 shadow-cartoon">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-headline font-bold text-[19px] text-ink-outline">Upcoming Events</h2>
+              <a href="#calendar" class="font-extrabold text-[13px] text-cartoon-cobalt hover:underline">Calendar</a>
+            </header>
+
+            <ul class="flex flex-col gap-2.5">
+              <li class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-cartoon-sky/60 border-2 border-ink-outline">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="material-symbols-outlined text-[18px] text-cartoon-berry shrink-0" aria-hidden="true">schedule</span>
+                  <span class="font-bold text-[13px] text-ink-outline truncate">Beta Billing Sync with Maya</span>
+                </div>
+                <span class="font-mono text-[12px] font-bold text-cartoon-berry tabular-nums shrink-0">16:30</span>
+              </li>
+              <li class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-white border-2 border-ink-outline">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="material-symbols-outlined text-[18px] text-cartoon-cobalt shrink-0" aria-hidden="true">event</span>
+                  <span class="font-bold text-[13px] text-ink-outline truncate">Weekly Roadmap Review</span>
+                </div>
+                <span class="font-mono text-[12px] font-bold text-ink-muted tabular-nums shrink-0">Mon 10:00</span>
+              </li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let selectedTaskId = 't4';
+    let focusInterval = null;
+    let remainingSeconds = 45 * 60;
+    let isRunning = false;
+
+    function setPlanMode(mode) {
+      const approvalBtn = document.getElementById('mode-approval-btn');
+      const autoBtn = document.getElementById('mode-auto-btn');
+      if (mode === 'approval') {
+        approvalBtn.className = 'px-4 py-1.5 rounded-full bg-white text-ink-outline font-extrabold text-[13px] border-2 border-ink-outline transition-all';
+        autoBtn.className = 'px-4 py-1.5 rounded-full text-ink-outline font-bold text-[13px] hover:bg-white/60 transition-all';
+      } else {
+        autoBtn.className = 'px-4 py-1.5 rounded-full bg-white text-ink-outline font-extrabold text-[13px] border-2 border-ink-outline transition-all';
+        approvalBtn.className = 'px-4 py-1.5 rounded-full text-ink-outline font-bold text-[13px] hover:bg-white/60 transition-all';
+      }
+    }
+
+    function toggleAiProposal() {
+      const banner = document.getElementById('ai-proposal-banner');
+      banner.hidden = !banner.hidden;
+    }
+
+    function dismissAiProposal(approved) {
+      document.getElementById('ai-proposal-banner').hidden = true;
+      if (approved) {
+        const summary = document.getElementById('timeline-summary');
+        const checks = document.querySelectorAll('.task-check');
+        const done = Array.from(checks).filter(c => c.checked).length;
+        summary.textContent = `${done} of ${checks.length} blocks complete • Plan saved!`;
+      }
+    }
+
+    function selectTask(id, time, title, desc, tag, minutes) {
+      selectedTaskId = id;
+      document.querySelectorAll('.task-row').forEach(row => {
+        if (row.dataset.taskId === id) {
+          row.className = 'task-row flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-cartoon-sky border-[3px] border-ink-outline shadow-cartoon-sm cursor-pointer transition-all';
+        } else {
+          row.className = 'task-row flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border-2 border-ink-outline cursor-pointer hover:bg-cartoon-sky/50 transition-all';
+        }
+      });
+
+      document.getElementById('hero-time').textContent = time;
+      document.getElementById('hero-title').textContent = title;
+      document.getElementById('hero-desc').textContent = desc;
+      document.getElementById('hero-tag').textContent = tag;
+
+      clearInterval(focusInterval);
+      isRunning = false;
+      remainingSeconds = minutes * 60;
+      updateTimerDisplay();
+      document.getElementById('focus-toggle-icon').textContent = 'play_arrow';
+      document.getElementById('focus-toggle-label').textContent = `Start ${minutes}m focus!`;
+      document.getElementById('mascot-badge').textContent = 'Fox Buddy: Ready!';
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+      const secs = String(remainingSeconds % 60).padStart(2, '0');
+      document.getElementById('focus-timer-display').textContent = `${mins}:${secs}`;
+    }
+
+    function toggleFocusTimer() {
+      const icon = document.getElementById('focus-toggle-icon');
+      const label = document.getElementById('focus-toggle-label');
+      const badge = document.getElementById('mascot-badge');
+      if (isRunning) {
+        clearInterval(focusInterval);
+        isRunning = false;
+        icon.textContent = 'play_arrow';
+        label.textContent = 'Resume focus!';
+        badge.textContent = 'Fox Buddy: Paused';
+      } else {
+        isRunning = true;
+        icon.textContent = 'pause';
+        label.textContent = 'Pause focus';
+        badge.textContent = 'Fox Buddy: Locked in!';
+        focusInterval = setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds -= 1;
+            updateTimerDisplay();
+          } else {
+            clearInterval(focusInterval);
+            isRunning = false;
+            badge.textContent = 'Quest Complete!';
+          }
+        }, 1000);
+      }
+    }
+
+    function toggleTaskCompletion(checkbox) {
+      const row = checkbox.closest('.task-row');
+      const title = row.querySelector('.task-title');
+      if (checkbox.checked) {
+        title.classList.add('line-through', 'text-ink-muted');
+        title.classList.remove('text-ink-outline');
+      } else {
+        title.classList.remove('line-through', 'text-ink-muted');
+        title.classList.add('text-ink-outline');
+      }
+      updateProgressMetrics();
+    }
+
+    function completeSelectedHeroTask() {
+      const row = document.querySelector(`.task-row[data-task-id="${selectedTaskId}"]`);
+      if (row) {
+        const cb = row.querySelector('.task-check');
+        if (!cb.checked) {
+          cb.checked = true;
+          toggleTaskCompletion(cb);
+        }
+      }
+    }
+
+    function updateProgressMetrics() {
+      const checks = document.querySelectorAll('.task-check');
+      const total = checks.length;
+      const done = Array.from(checks).filter(c => c.checked).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('progress-percent').textContent = `${pct}%`;
+      document.getElementById('progress-ratio').textContent = `${done} of ${total} done`;
+      document.getElementById('timeline-summary').textContent = `${done} of ${total} blocks complete • 4h 30m scheduled`;
+
+      const circumference = 201.06;
+      const offset = circumference - (pct / 100) * circumference;
+      document.getElementById('progress-ring-arc').style.strokeDashoffset = offset;
+    }
+
+    function filterTimeline(category) {
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.className = 'filter-chip px-3.5 py-1.5 rounded-full bg-cartoon-cobalt text-white font-extrabold text-[12px] border-2 border-ink-outline transition-all';
+        } else {
+          btn.className = 'filter-chip px-3.5 py-1.5 rounded-full bg-white text-ink-outline font-extrabold text-[12px] border-2 border-ink-outline hover:bg-cartoon-sky transition-all';
+        }
+      });
+
+      document.querySelectorAll('.task-row').forEach(row => {
+        row.hidden = !(category === 'all' || row.dataset.category === category);
+      });
+    }
+
+    function addQuickTask(e) {
+      e.preventDefault();
+      const input = document.getElementById('quick-capture-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const id = 't' + Date.now();
+      const list = document.getElementById('timeline-list');
+      const li = document.createElement('li');
+      li.dataset.category = 'deep';
+      li.dataset.taskId = id;
+      li.className = 'task-row flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border-2 border-ink-outline cursor-pointer hover:bg-cartoon-sky/50 transition-all';
+      li.onclick = () => selectTask(id, 'Unscheduled', text, 'Captured to Inbox • Ready for AI scheduling.', '#inbox', 30);
+
+      li.innerHTML = `
+        <div class="flex items-center gap-3 min-w-0">
+          <input type="checkbox" onclick="event.stopPropagation(); toggleTaskCompletion(this)" aria-label="Complete task" class="task-check w-5 h-5 rounded-md border-2 border-ink-outline text-cartoon-cobalt focus:ring-cartoon-cobalt cursor-pointer shrink-0">
+          <div class="flex flex-col min-w-0">
+            <span class="task-title font-bold text-[14px] text-ink-outline truncate"></span>
+            <span class="font-mono text-[11px] font-bold text-ink-muted tabular-nums">Inbox • 30m est.</span>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-cartoon-lavender border-2 border-ink-outline text-ink-outline font-bold text-[11px] shrink-0">Inbox</span>
+      `;
+      li.querySelector('.task-title').textContent = text;
+      list.appendChild(li);
+      input.value = '';
+      updateProgressMetrics();
+    }
+
+    function toggleRoutine(btn) {
+      const span = btn.querySelector('span');
+      if (span.textContent.trim() === 'Checked in!') {
+        span.textContent = 'Check in';
+        btn.className = 'px-4 py-1.5 rounded-full bg-cartoon-sun text-ink-outline font-extrabold text-[12px] border-2 border-ink-outline shadow-sm hover:-translate-y-0.5 transition-all';
+      } else {
+        span.textContent = 'Checked in!';
+        btn.className = 'px-4 py-1.5 rounded-full bg-cartoon-emerald text-white font-extrabold text-[12px] border-2 border-ink-outline shadow-sm transition-all';
+      }
+    }
+  </script>
+
+
+</body></html>

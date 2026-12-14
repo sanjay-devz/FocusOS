@@ -1,6 +1,6 @@
 # FocusOS web and mobile architecture
 
-FocusOS is a responsive website and installable Progressive Web App. The same application runs in desktop browsers and mobile browsers; on Android, Chrome can install it to the home screen and launch it in a standalone app window. There is no native Android project.
+FocusOS is a responsive website and installable Progressive Web App. The same application runs in desktop browsers and mobile browsers; on Android, Chrome can install it to the home screen and launch it in a standalone app window. There is no native Android project. The shared visual system follows `main.html`: sky gradient, Fredoka/Nunito/Space Mono typography, thick indigo outlines, bright cartoon surfaces, and offset shadows.
 
 ## Runtime architecture
 

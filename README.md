@@ -1,6 +1,6 @@
 # FocusOS
 
-FocusOS is a responsive planning website that can be installed from Chrome on Android as a Progressive Web App. It uses one web codebase for desktop, mobile browsers, and the installed home-screen experience.
+FocusOS is a responsive planning website that can be installed from Chrome on Android as a Progressive Web App. It uses one web codebase for desktop, mobile browsers, and the installed home-screen experience. The interface follows the cartoon-glass theme in [`main.html`](main.html) across the dashboard, calendar, roadmap, progress, and profile screens.
 
 ## Run locally
 
@@ -10,6 +10,10 @@ npm run dev
 ```
 
 Open the local Vite URL in a browser. Create a production build with `npm run build`; preview it with `npm run preview`.
+
+## Deploy to Vercel
+
+Import this repository in Vercel and keep the project root at the repository root. The checked-in [`vercel.json`](vercel.json) sets the Vite framework, `npm run build` command, and `dist` output directory. Vercel installs dependencies from `package-lock.json`; no environment variables are needed for this local-storage prototype. Deploy from the dashboard or run `npx vercel` from this directory.
 
 ## Install on Android
 
